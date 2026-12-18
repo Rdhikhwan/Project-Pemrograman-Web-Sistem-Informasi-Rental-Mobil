@@ -14,11 +14,11 @@
         <div class="panel">
             <div class="panel-header">
                 <div>
-                    <h2 class="panel-title"><i class="bi bi-arrow-return-left text-primary me-2"></i>Daftar Pengembalian</h2>
-                    <div class="panel-subtitle" th:text="|${#lists.size(pengembalianList)} transaksi pengembalian|">0 transaksi</div>
+                    <h2 class="panel-title">Daftar Pengembalian</h2>
+                    <div class="panel-subtitle num" th:text="|${#lists.size(pengembalianList)} transaksi pengembalian|">0 transaksi</div>
                 </div>
-                <a th:href="@{/pengembalian/tambah}" class="btn btn-primary btn-add">
-                    <i class="bi bi-plus-lg me-1"></i>Catat Pengembalian
+                <a th:href="@{/pengembalian/tambah}" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Catat Pengembalian
                 </a>
             </div>
             <div class="table-wrap">
@@ -32,47 +32,51 @@
                         <th>Pelanggan</th>
                         <th>Tanggal Kembali</th>
                         <th class="text-center">Kondisi Mobil</th>
-                        <th class="text-center" style="width: 100px;">Aksi</th>
+                        <th class="text-center" style="width: 110px;">Aksi</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr th:each="pg, stat : ${pengembalianList}">
-                        <td th:text="${stat.count}">1</td>
-                        <td class="fw-semibold" th:text="${pg.nomorPengembalian}">PGB-20261217-0001</td>
+                        <td class="num" th:text="${stat.count}">1</td>
+                        <td class="fw-semibold num" th:text="${pg.nomorPengembalian}">PGB-20261217-0001</td>
                         <td>
-                            <a th:href="@{/penyewaan/detail/{id}(id=${pg.penyewaanId})}" class="fw-semibold text-primary"
+                            <a th:href="@{/penyewaan/detail/{id}(id=${pg.penyewaanId})}" class="fw-semibold text-accent num"
                                th:text="${pg.nomorPenyewaan}">SVY-20261217-0001</a>
                         </td>
                         <td>
-                            <div th:text="${pg.namaMobil}">Toyota Avanza</div>
-                            <span class="plate" th:text="${pg.nomorPolisi}">B 1234 XYZ</span>
+                            <div class="fw-semibold" th:text="${pg.namaMobil}">Toyota Avanza</div>
+                            <span class="plate num mt-1" th:text="${pg.nomorPolisi}">B 1234 XYZ</span>
                         </td>
                         <td th:text="${pg.namaPelanggan}">Budi Santoso</td>
-                        <td th:text="${#temporals.format(pg.tanggalKembali, 'dd-MM-yyyy')}">16-12-2026</td>
+                        <td class="num" th:text="${#temporals.format(pg.tanggalKembali, 'dd-MM-yyyy')}">16-12-2026</td>
                         <td class="text-center">
                             <span class="badge-soft"
                                   th:classappend="${pg.kondisiMobil == 'BAIK'} ? 'badge-baik' : 'badge-rusak'">
-                                <i class="bi" th:classappend="${pg.kondisiMobil == 'BAIK'} ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill'"></i>
+                                <i class="bi" aria-hidden="true"
+                                   th:classappend="${pg.kondisiMobil == 'BAIK'} ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill'"></i>
                                 <span th:text="${pg.kondisiMobilLabel}">Baik</span>
                             </span>
                         </td>
                         <td class="text-center">
                             <div class="d-inline-flex gap-1">
-                                <a th:href="@{/pengembalian/edit/{id}(id=${pg.idPengembalian})}" class="btn btn-sm btn-icon btn-soft-primary" title="Edit">
-                                    <i class="bi bi-pencil-square"></i>
+                                <a th:href="@{/pengembalian/edit/{id}(id=${pg.idPengembalian})}"
+                                   class="btn btn-sm btn-icon btn-soft-primary"
+                                   th:attr="aria-label=|Edit ${pg.nomorPengembalian}|" title="Edit">
+                                    <i class="bi bi-pencil-square" aria-hidden="true"></i>
                                 </a>
-                                <button type="button" class="btn btn-sm btn-icon btn-soft-danger" title="Hapus"
-                                        data-bs-toggle="modal" data-bs-target="#deleteModal"
-                                        th:attr="data-delete-url=@{/pengembalian/hapus/{id}(id=${pg.idPengembalian})},data-delete-name=${pg.nomorPengembalian}">
-                                    <i class="bi bi-trash3"></i>
+                                <button type="button" class="btn btn-sm btn-icon btn-soft-danger"
+                                        th:attr="aria-label=|Hapus ${pg.nomorPengembalian}|,data-delete-url=@{/pengembalian/hapus/{id}(id=${pg.idPengembalian})},data-delete-name=${pg.nomorPengembalian}"
+                                        title="Hapus" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                    <i class="bi bi-trash3" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(pengembalianList)}">
                         <td colspan="8" class="empty-state">
-                            <i class="bi bi-inbox fs-2 d-block mb-2"></i>
-                            Belum ada transaksi pengembalian. Klik <strong>Catat Pengembalian</strong> untuk menambahkan.
+                            <div class="empty-state-title">Belum ada transaksi pengembalian</div>
+                            <div class="empty-state-desc">Catat pengembalian kendaraan setelah masa sewa selesai agar status mobil diperbarui.</div>
+                            <a th:href="@{/pengembalian/tambah}" class="btn btn-primary btn-sm">Catat Pengembalian</a>
                         </td>
                     </tr>
                     </tbody>

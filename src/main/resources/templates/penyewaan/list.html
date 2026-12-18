@@ -14,11 +14,11 @@
         <div class="panel">
             <div class="panel-header">
                 <div>
-                    <h2 class="panel-title"><i class="bi bi-file-earmark-text-fill text-primary me-2"></i>Daftar Penyewaan</h2>
-                    <div class="panel-subtitle" th:text="|${#lists.size(penyewaanList)} transaksi penyewaan|">0 transaksi</div>
+                    <h2 class="panel-title">Daftar Penyewaan</h2>
+                    <div class="panel-subtitle num" th:text="|${#lists.size(penyewaanList)} transaksi penyewaan|">0 transaksi</div>
                 </div>
-                <a th:href="@{/penyewaan/tambah}" class="btn btn-primary btn-add">
-                    <i class="bi bi-plus-lg me-1"></i>Tambah Penyewaan
+                <a th:href="@{/penyewaan/tambah}" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Tambah Penyewaan
                 </a>
             </div>
             <div class="table-wrap">
@@ -33,58 +33,62 @@
                         <th>Periode Sewa</th>
                         <th class="text-end">Total Harga</th>
                         <th class="text-center">Status</th>
-                        <th class="text-center" style="width: 130px;">Aksi</th>
+                        <th class="text-center" style="width: 136px;">Aksi</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr th:each="p, stat : ${penyewaanList}">
-                        <td th:text="${stat.count}">1</td>
+                        <td class="num" th:text="${stat.count}">1</td>
                         <td>
-                            <div class="fw-semibold" th:text="${p.nomorPenyewaan}">SVY-20261217-0001</div>
-                            <div class="text-muted small" th:text="|${p.jumlahHari} hari|">5 hari</div>
+                            <div class="fw-semibold num" th:text="${p.nomorPenyewaan}">SVY-20261217-0001</div>
+                            <div class="text-muted small num" th:text="|${p.jumlahHari} hari|">5 hari</div>
                         </td>
                         <td>
-                            <div th:text="${p.namaMobil}">Toyota Avanza</div>
-                            <span class="plate" th:text="${p.nomorPolisi}">B 1234 XYZ</span>
+                            <div class="fw-semibold" th:text="${p.namaMobil}">Toyota Avanza</div>
+                            <span class="plate num mt-1" th:text="${p.nomorPolisi}">B 1234 XYZ</span>
                         </td>
                         <td th:text="${p.namaPelanggan}">Budi Santoso</td>
                         <td th:text="${p.namaKaryawan}">Maya Sari</td>
-                        <td>
+                        <td class="num">
                             <div th:text="${#temporals.format(p.tanggalSewa, 'dd-MM-yyyy')}">15-12-2026</div>
                             <div class="text-muted small"
                                  th:text="|s/d ${#temporals.format(p.tanggalRencanaKembali, 'dd-MM-yyyy')}|">s/d 20-12-2026</div>
                         </td>
-                        <td class="text-end fw-semibold"
+                        <td class="text-end fw-semibold num"
                             th:text="|Rp ${#numbers.formatDecimal(p.totalHarga, 1, 'POINT', 0, 'COMMA')}|">Rp 1.750.000</td>
                         <td class="text-center">
                             <span th:if="${p.sudahDikembalikan}" class="badge-soft badge-selesai">
-                                <i class="bi bi-check2-circle"></i>Dikembalikan
+                                <i class="bi bi-check2-circle" aria-hidden="true"></i>Dikembalikan
                             </span>
                             <span th:unless="${p.sudahDikembalikan}" class="badge-soft badge-aktif">
-                                <i class="bi bi-hourglass-split"></i>Aktif
+                                <i class="bi bi-hourglass-split" aria-hidden="true"></i>Aktif
                             </span>
                         </td>
                         <td class="text-center">
                             <div class="d-inline-flex gap-1">
-                                <a th:href="@{/penyewaan/detail/{id}(id=${p.idPenyewaan})}" class="btn btn-sm btn-icon btn-soft-info" title="Detail">
-                                    <i class="bi bi-eye-fill"></i>
+                                <a th:href="@{/penyewaan/detail/{id}(id=${p.idPenyewaan})}"
+                                   class="btn btn-sm btn-icon btn-soft-info"
+                                   th:attr="aria-label=|Detail ${p.nomorPenyewaan}|" title="Detail">
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
                                 </a>
                                 <a th:if="${!p.sudahDikembalikan}" th:href="@{/penyewaan/edit/{id}(id=${p.idPenyewaan})}"
-                                   class="btn btn-sm btn-icon btn-soft-primary" title="Edit">
-                                    <i class="bi bi-pencil-square"></i>
+                                   class="btn btn-sm btn-icon btn-soft-primary"
+                                   th:attr="aria-label=|Edit ${p.nomorPenyewaan}|" title="Edit">
+                                    <i class="bi bi-pencil-square" aria-hidden="true"></i>
                                 </a>
-                                <button type="button" class="btn btn-sm btn-icon btn-soft-danger" title="Hapus"
-                                        data-bs-toggle="modal" data-bs-target="#deleteModal"
-                                        th:attr="data-delete-url=@{/penyewaan/hapus/{id}(id=${p.idPenyewaan})},data-delete-name=${p.nomorPenyewaan}">
-                                    <i class="bi bi-trash3"></i>
+                                <button type="button" class="btn btn-sm btn-icon btn-soft-danger"
+                                        th:attr="aria-label=|Hapus ${p.nomorPenyewaan}|,data-delete-url=@{/penyewaan/hapus/{id}(id=${p.idPenyewaan})},data-delete-name=${p.nomorPenyewaan}"
+                                        title="Hapus" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                    <i class="bi bi-trash3" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(penyewaanList)}">
                         <td colspan="9" class="empty-state">
-                            <i class="bi bi-inbox fs-2 d-block mb-2"></i>
-                            Belum ada transaksi penyewaan. Klik <strong>Tambah Penyewaan</strong> untuk membuat transaksi.
+                            <div class="empty-state-title">Belum ada transaksi penyewaan</div>
+                            <div class="empty-state-desc">Catat transaksi penyewaan baru untuk memperbarui status armada secara otomatis.</div>
+                            <a th:href="@{/penyewaan/tambah}" class="btn btn-primary btn-sm">Tambah Penyewaan</a>
                         </td>
                     </tr>
                     </tbody>

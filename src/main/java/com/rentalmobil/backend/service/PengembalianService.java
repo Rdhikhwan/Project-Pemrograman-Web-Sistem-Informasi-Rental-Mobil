@@ -101,10 +101,6 @@ public class PengembalianService {
                 .orElseThrow(() -> new ResourceNotFoundException("Pengembalian dengan id " + id + " tidak ditemukan"));
     }
 
-    // ------------------------------------------------------------------
-    // Helper
-    // ------------------------------------------------------------------
-
     private void validateTanggal(LocalDate tanggalKembali, Penyewaan penyewaan) {
         if (tanggalKembali.isBefore(penyewaan.getTanggalSewa())) {
             throw new BusinessException("Tanggal kembali tidak boleh sebelum tanggal sewa ("

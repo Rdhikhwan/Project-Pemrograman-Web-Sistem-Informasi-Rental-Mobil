@@ -14,18 +14,17 @@
                 <div class="panel mb-3">
                     <div class="panel-header">
                         <div>
-                            <h2 class="panel-title">
-                                <i class="bi bi-receipt text-primary me-2"></i>
+                            <h2 class="panel-title num">
                                 <span th:text="${penyewaan.nomorPenyewaan}">SVY-20261217-0001</span>
                             </h2>
                             <div class="panel-subtitle">Dibuat melalui REST API backend</div>
                         </div>
                         <div class="d-flex gap-2">
                             <a th:if="${!penyewaan.sudahDikembalikan}" th:href="@{/penyewaan/edit/{id}(id=${penyewaan.idPenyewaan})}" class="btn btn-light">
-                                <i class="bi bi-pencil-square me-1"></i>Edit
+                                <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Edit
                             </a>
                             <a th:href="@{/penyewaan}" class="btn btn-light">
-                                <i class="bi bi-arrow-left me-1"></i>Kembali
+                                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Kembali
                             </a>
                         </div>
                     </div>
@@ -61,7 +60,7 @@
                                     <dd th:text="|${penyewaan.jumlahHari} hari|">5 hari</dd>
 
                                     <dt>Total Harga</dt>
-                                    <dd class="fs-5 text-primary"
+                                    <dd class="fs-5 text-accent num"
                                         th:text="|Rp ${#numbers.formatDecimal(penyewaan.totalHarga, 1, 'POINT', 0, 'COMMA')}|">Rp 1.750.000</dd>
                                 </dl>
                             </div>
@@ -69,17 +68,16 @@
                     </div>
                 </div>
 
-                <!-- Status pengembalian -->
                 <div class="panel">
                     <div class="panel-header">
                         <div>
-                            <h2 class="panel-title"><i class="bi bi-arrow-return-left text-primary me-2"></i>Status Pengembalian</h2>
+                            <h2 class="panel-title">Status Pengembalian</h2>
                         </div>
                         <span th:if="${penyewaan.sudahDikembalikan}" class="badge-soft badge-selesai">
-                            <i class="bi bi-check2-circle"></i>Sudah Dikembalikan
+                            <i class="bi bi-check2-circle" aria-hidden="true"></i>Sudah Dikembalikan
                         </span>
                         <span th:unless="${penyewaan.sudahDikembalikan}" class="badge-soft badge-aktif">
-                            <i class="bi bi-hourglass-split"></i>Belum Dikembalikan
+                            <i class="bi bi-hourglass-split" aria-hidden="true"></i>Belum Dikembalikan
                         </span>
                     </div>
                     <div class="form-panel">
@@ -110,7 +108,7 @@
                         <div th:if="${pengembalian == null}">
                             <p class="text-muted mb-3">Mobil belum dikembalikan. Catat pengembalian agar status mobil diperbarui.</p>
                             <a th:href="@{/pengembalian/tambah}" class="btn btn-primary">
-                                <i class="bi bi-plus-lg me-1"></i>Catat Pengembalian
+                                <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Catat Pengembalian
                             </a>
                         </div>
                     </div>

@@ -14,18 +14,18 @@
         <div class="panel">
             <div class="panel-header">
                 <div>
-                    <h2 class="panel-title"><i class="bi bi-person-badge-fill text-primary me-2"></i>Daftar Karyawan</h2>
-                    <div class="panel-subtitle" th:text="|${#lists.size(karyawanList)} karyawan terdaftar|">0 karyawan</div>
+                    <h2 class="panel-title">Daftar Karyawan</h2>
+                    <div class="panel-subtitle num" th:text="|${#lists.size(karyawanList)} karyawan terdaftar|">0 karyawan</div>
                 </div>
-                <a th:href="@{/karyawan/tambah}" class="btn btn-primary btn-add">
-                    <i class="bi bi-plus-lg me-1"></i>Tambah Karyawan
+                <a th:href="@{/karyawan/tambah}" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Tambah Karyawan
                 </a>
             </div>
             <div class="table-wrap">
                 <table class="table-app">
                     <thead>
                     <tr>
-                        <th style="width: 60px;">No</th>
+                        <th style="width: 56px;">No</th>
                         <th>Nama Karyawan</th>
                         <th>Jabatan</th>
                         <th>No. Telepon</th>
@@ -34,29 +34,30 @@
                     </thead>
                     <tbody>
                     <tr th:each="k, stat : ${karyawanList}">
-                        <td th:text="${stat.count}">1</td>
+                        <td class="num" th:text="${stat.count}">1</td>
                         <td class="fw-semibold" th:text="${k.namaKaryawan}">Rudi Hartono</td>
-                        <td>
-                            <span class="badge-soft badge-disewa" th:text="${k.jabatan}">Manajer Operasional</span>
-                        </td>
-                        <td th:text="${k.noTelepon}">081111222333</td>
+                        <td th:text="${k.jabatan}">Manajer Operasional</td>
+                        <td class="num" th:text="${k.noTelepon}">081111222333</td>
                         <td class="text-center">
                             <div class="d-inline-flex gap-1">
-                                <a th:href="@{/karyawan/edit/{id}(id=${k.idKaryawan})}" class="btn btn-sm btn-icon btn-soft-primary" title="Edit">
-                                    <i class="bi bi-pencil-square"></i>
+                                <a th:href="@{/karyawan/edit/{id}(id=${k.idKaryawan})}"
+                                   class="btn btn-sm btn-icon btn-soft-primary"
+                                   th:attr="aria-label=|Edit ${k.namaKaryawan}|" title="Edit">
+                                    <i class="bi bi-pencil-square" aria-hidden="true"></i>
                                 </a>
-                                <button type="button" class="btn btn-sm btn-icon btn-soft-danger" title="Hapus"
-                                        data-bs-toggle="modal" data-bs-target="#deleteModal"
-                                        th:attr="data-delete-url=@{/karyawan/hapus/{id}(id=${k.idKaryawan})},data-delete-name=${k.namaKaryawan}">
-                                    <i class="bi bi-trash3"></i>
+                                <button type="button" class="btn btn-sm btn-icon btn-soft-danger"
+                                        th:attr="aria-label=|Hapus ${k.namaKaryawan}|,data-delete-url=@{/karyawan/hapus/{id}(id=${k.idKaryawan})},data-delete-name=${k.namaKaryawan}"
+                                        title="Hapus" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                    <i class="bi bi-trash3" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(karyawanList)}">
                         <td colspan="5" class="empty-state">
-                            <i class="bi bi-inbox fs-2 d-block mb-2"></i>
-                            Belum ada data karyawan. Klik <strong>Tambah Karyawan</strong> untuk menambahkan.
+                            <div class="empty-state-title">Belum ada data karyawan</div>
+                            <div class="empty-state-desc">Tambahkan data karyawan yang bertugas melayani transaksi penyewaan.</div>
+                            <a th:href="@{/karyawan/tambah}" class="btn btn-primary btn-sm">Tambah Karyawan</a>
                         </td>
                     </tr>
                     </tbody>

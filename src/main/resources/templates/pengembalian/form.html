@@ -15,13 +15,12 @@
                     <div class="panel-header">
                         <div>
                             <h2 class="panel-title">
-                                <i class="bi bi-arrow-return-left text-primary me-2"></i>
                                 <span th:text="${editMode} ? 'Form Edit Pengembalian' : 'Form Pengembalian Mobil'">Form Pengembalian</span>
                             </h2>
                             <div class="panel-subtitle">Nomor pengembalian dibuat otomatis oleh sistem</div>
                         </div>
                         <a th:href="@{/pengembalian}" class="btn btn-light">
-                            <i class="bi bi-arrow-left me-1"></i>Kembali
+                            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Kembali
                         </a>
                     </div>
 
@@ -32,23 +31,24 @@
 
                         <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger">
                             <div th:each="err : ${#fields.globalErrors()}">
-                                <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${err}">Error</span>
+                                <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i><span th:text="${err}">Error</span>
                             </div>
                         </div>
 
                         <div class="row g-3">
                             <div class="col-12">
-                                <label class="form-label" for="penyewaanId">Penyewaan yang Dikembalikan</label>
-                                <select id="penyewaanId" class="form-select"
-                                        th:field="*{penyewaanId}"
-                                        th:classappend="${#fields.hasErrors('penyewaanId')} ? 'is-invalid'">
-                                    <option value="">-- Pilih Penyewaan yang Belum Dikembalikan --</option>
+                                <label class="form-label" for="penyewaanSearch">Penyewaan yang Dikembalikan</label>
+                                <input type="hidden" id="penyewaanId" th:field="*{penyewaanId}">
+                                <input type="text" id="penyewaanSearch" list="penyewaanOptions"
+                                       class="form-control datalist-relasi"
+                                       data-target="penyewaanId" data-list="penyewaanOptions"
+                                       th:classappend="${#fields.hasErrors('penyewaanId')} ? 'is-invalid'"
+                                       placeholder="Ketik atau pilih nomor penyewaan..." autocomplete="off">
+                                <datalist id="penyewaanOptions">
                                     <option th:each="p : ${penyewaanList}"
-                                            th:value="${p.idPenyewaan}"
-                                            th:text="|${p.nomorPenyewaan} - ${p.namaPelanggan} (${p.namaMobil})|">
-                                        SVY-20261217-0001 - Budi Santoso (Honda HR-V)
-                                    </option>
-                                </select>
+                                            th:value="|${p.nomorPenyewaan} - ${p.namaPelanggan} (${p.namaMobil})|"
+                                            th:attr="data-id=${p.idPenyewaan}"></option>
+                                </datalist>
                                 <div class="invalid-feedback" th:errors="*{penyewaanId}">Error</div>
                                 <div class="form-text">Hanya penyewaan yang belum dikembalikan yang muncul di pilihan.</div>
                             </div>
@@ -75,7 +75,7 @@
 
                             <div class="col-12">
                                 <div class="form-hint">
-                                    <i class="bi bi-info-circle me-1 text-primary"></i>
+                                    <i class="bi bi-info-circle me-1 text-accent" aria-hidden="true"></i>
                                     Jika kondisi mobil <strong>Baik</strong>, status mobil kembali menjadi <strong>Tersedia</strong>.
                                     Jika kondisi <strong>Rusak Ringan / Rusak Berat</strong>, status mobil berubah menjadi
                                     <strong>Perawatan</strong>. Nomor pengembalian dibuat otomatis dengan format
@@ -86,7 +86,7 @@
 
                         <div class="d-flex gap-2 mt-4">
                             <button type="submit" class="btn btn-primary">
-                                <i class="bi bi-save me-1"></i>
+                                <i class="bi bi-save me-1" aria-hidden="true"></i>
                                 <span th:text="${editMode} ? 'Simpan Perubahan' : 'Simpan Pengembalian'">Simpan</span>
                             </button>
                             <a th:href="@{/pengembalian}" class="btn btn-light">Batal</a>

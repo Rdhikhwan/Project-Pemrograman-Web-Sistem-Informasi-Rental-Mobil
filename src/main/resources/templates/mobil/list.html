@@ -14,18 +14,18 @@
         <div class="panel">
             <div class="panel-header">
                 <div>
-                    <h2 class="panel-title"><i class="bi bi-car-front-fill text-primary me-2"></i>Daftar Mobil</h2>
-                    <div class="panel-subtitle" th:text="|${#lists.size(mobilList)} kendaraan terdaftar|">0 kendaraan</div>
+                    <h2 class="panel-title">Daftar Mobil</h2>
+                    <div class="panel-subtitle num" th:text="|${#lists.size(mobilList)} kendaraan terdaftar|">0 kendaraan</div>
                 </div>
-                <a th:href="@{/mobil/tambah}" class="btn btn-primary btn-add">
-                    <i class="bi bi-plus-lg me-1"></i>Tambah Mobil
+                <a th:href="@{/mobil/tambah}" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Tambah Mobil
                 </a>
             </div>
             <div class="table-wrap">
                 <table class="table-app">
                     <thead>
                     <tr>
-                        <th style="width: 60px;">No</th>
+                        <th style="width: 56px;">No</th>
                         <th>Nama Mobil</th>
                         <th>Nomor Polisi</th>
                         <th>Merk</th>
@@ -37,38 +37,41 @@
                     </thead>
                     <tbody>
                     <tr th:each="m, stat : ${mobilList}">
-                        <td th:text="${stat.count}">1</td>
+                        <td class="num" th:text="${stat.count}">1</td>
                         <td class="fw-semibold" th:text="${m.namaMobil}">Toyota Avanza</td>
-                        <td><span class="plate" th:text="${m.nomorPolisi}">B 1234 XYZ</span></td>
+                        <td><span class="plate num" th:text="${m.nomorPolisi}">B 1234 XYZ</span></td>
                         <td th:text="${m.merk}">Toyota</td>
-                        <td th:text="${m.tahun}">2022</td>
-                        <td class="text-end fw-semibold"
+                        <td class="num" th:text="${m.tahun}">2022</td>
+                        <td class="text-end fw-semibold num"
                             th:text="|Rp ${#numbers.formatDecimal(m.hargaSewa, 1, 'POINT', 0, 'COMMA')}|">Rp 350.000</td>
                         <td class="text-center">
                             <span class="badge-soft"
                                   th:classappend="${m.status == 'TERSEDIA'} ? 'badge-tersedia' : (${m.status == 'DISEWA'} ? 'badge-disewa' : 'badge-perawatan')">
-                                <i class="bi"
+                                <i class="bi" aria-hidden="true"
                                    th:classappend="${m.status == 'TERSEDIA'} ? 'bi-check-circle-fill' : (${m.status == 'DISEWA'} ? 'bi-clock-fill' : 'bi-tools')"></i>
                                 <span th:text="${m.statusLabel}">Tersedia</span>
                             </span>
                         </td>
                         <td class="text-center">
                             <div class="d-inline-flex gap-1">
-                                <a th:href="@{/mobil/edit/{id}(id=${m.idMobil})}" class="btn btn-sm btn-icon btn-soft-primary" title="Edit">
-                                    <i class="bi bi-pencil-square"></i>
+                                <a th:href="@{/mobil/edit/{id}(id=${m.idMobil})}"
+                                   class="btn btn-sm btn-icon btn-soft-primary"
+                                   th:attr="aria-label=|Edit ${m.namaMobil}|" title="Edit">
+                                    <i class="bi bi-pencil-square" aria-hidden="true"></i>
                                 </a>
-                                <button type="button" class="btn btn-sm btn-icon btn-soft-danger" title="Hapus"
-                                        data-bs-toggle="modal" data-bs-target="#deleteModal"
-                                        th:attr="data-delete-url=@{/mobil/hapus/{id}(id=${m.idMobil})},data-delete-name=${m.namaMobil}">
-                                    <i class="bi bi-trash3"></i>
+                                <button type="button" class="btn btn-sm btn-icon btn-soft-danger"
+                                        th:attr="aria-label=|Hapus ${m.namaMobil}|,data-delete-url=@{/mobil/hapus/{id}(id=${m.idMobil})},data-delete-name=${m.namaMobil}"
+                                        title="Hapus" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                    <i class="bi bi-trash3" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(mobilList)}">
                         <td colspan="8" class="empty-state">
-                            <i class="bi bi-inbox fs-2 d-block mb-2"></i>
-                            Belum ada data mobil. Klik <strong>Tambah Mobil</strong> untuk menambahkan.
+                            <div class="empty-state-title">Belum ada data mobil</div>
+                            <div class="empty-state-desc">Tambahkan unit kendaraan terlebih dahulu agar dapat dipilih saat mencatat penyewaan.</div>
+                            <a th:href="@{/mobil/tambah}" class="btn btn-primary btn-sm">Tambah Mobil</a>
                         </td>
                     </tr>
                     </tbody>

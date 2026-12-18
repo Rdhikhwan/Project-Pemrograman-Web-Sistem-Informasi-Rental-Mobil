@@ -82,7 +82,6 @@ public class PenyewaanService {
         penyewaan.setPelanggan(pelanggan);
         penyewaan.setKaryawan(karyawan);
 
-        // Status mobil berubah menjadi DISEWA saat penyewaan berhasil dibuat.
         mobil.setStatus(StatusMobil.DISEWA);
 
         return toResponse(penyewaanRepository.save(penyewaan));
@@ -140,10 +139,6 @@ public class PenyewaanService {
         return penyewaanRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Penyewaan dengan id " + id + " tidak ditemukan"));
     }
-
-    // ------------------------------------------------------------------
-    // Helper
-    // ------------------------------------------------------------------
 
     private PenyewaanResponse toResponse(Penyewaan penyewaan) {
         boolean sudahDikembalikan = pengembalianRepository

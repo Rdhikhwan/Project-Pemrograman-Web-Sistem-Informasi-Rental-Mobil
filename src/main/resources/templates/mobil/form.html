@@ -15,13 +15,12 @@
                     <div class="panel-header">
                         <div>
                             <h2 class="panel-title">
-                                <i class="bi bi-car-front-fill text-primary me-2"></i>
                                 <span th:text="${editMode} ? 'Form Edit Mobil' : 'Form Tambah Mobil'">Form Mobil</span>
                             </h2>
                             <div class="panel-subtitle">Semua kolom bertanda wajib harus diisi</div>
                         </div>
                         <a th:href="@{/mobil}" class="btn btn-light">
-                            <i class="bi bi-arrow-left me-1"></i>Kembali
+                            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Kembali
                         </a>
                     </div>
 
@@ -30,10 +29,9 @@
 
                         <input type="hidden" th:field="*{idMobil}" th:if="${editMode}">
 
-                        <!-- Error global dari backend (misal nomor polisi duplikat) -->
                         <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger">
                             <div th:each="err : ${#fields.globalErrors()}">
-                                <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${err}">Error</span>
+                                <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i><span th:text="${err}">Error</span>
                             </div>
                         </div>
 
@@ -101,7 +99,7 @@
 
                         <div class="d-flex gap-2 mt-4">
                             <button type="submit" class="btn btn-primary">
-                                <i class="bi bi-save me-1"></i>
+                                <i class="bi bi-save me-1" aria-hidden="true"></i>
                                 <span th:text="${editMode} ? 'Simpan Perubahan' : 'Simpan Mobil'">Simpan</span>
                             </button>
                             <a th:href="@{/mobil}" class="btn btn-light">Batal</a>

@@ -56,7 +56,6 @@ public class DataInitializer implements CommandLineRunner {
             return;
         }
 
-        // ---------- MASTER DATA ----------
         Mobil avanza = mobilRepository.save(new Mobil("Toyota Avanza", "B 1234 XYZ", "Toyota", 2022, new BigDecimal("350000"), StatusMobil.TERSEDIA));
         mobilRepository.save(new Mobil("Honda Brio", "B 5678 ABC", "Honda", 2021, new BigDecimal("300000"), StatusMobil.TERSEDIA));
         mobilRepository.save(new Mobil("Mitsubishi Xpander", "B 9012 DEF", "Mitsubishi", 2023, new BigDecimal("450000"), StatusMobil.TERSEDIA));
@@ -73,7 +72,7 @@ public class DataInitializer implements CommandLineRunner {
         Karyawan maya = karyawanRepository.save(new Karyawan("Maya Sari", "Staf Administrasi", "082222333444"));
         karyawanRepository.save(new Karyawan("Fajar Nugroho", "Staf Pemasaran", "083333444555"));
 
-        // ---------- TRANSAKSI 1: sedang berjalan (mobil DISEWA) ----------
+        // Transaksi aktif (mobil menjadi DISEWA).
         PenyewaanRequest sewaAktif = new PenyewaanRequest();
         sewaAktif.setMobilId(hrv.getIdMobil());
         sewaAktif.setPelangganId(budi.getIdPelanggan());
@@ -82,7 +81,7 @@ public class DataInitializer implements CommandLineRunner {
         sewaAktif.setTanggalRencanaKembali(LocalDate.now().plusDays(3));
         penyewaanService.create(sewaAktif);
 
-        // ---------- TRANSAKSI 2: sudah dikembalikan (mobil TERSEDIA) ----------
+        // Transaksi selesai (mobil kembali TERSEDIA setelah pengembalian).
         PenyewaanRequest sewaSelesai = new PenyewaanRequest();
         sewaSelesai.setMobilId(avanza.getIdMobil());
         sewaSelesai.setPelangganId(siti.getIdPelanggan());

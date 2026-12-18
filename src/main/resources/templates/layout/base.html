@@ -10,101 +10,98 @@
 </head>
 <body>
 
-<!-- ==================================================================
-     SIDEBAR
-     Parameter: nama menu yang aktif ('dashboard', 'mobil', 'pelanggan',
-     'karyawan', 'penyewaan', 'pengembalian')
-     ================================================================== -->
-<aside th:fragment="sidebar(active)" class="sidebar" id="sidebar">
+<aside th:fragment="sidebar(active)" class="sidebar" id="sidebar" aria-label="Navigasi utama">
     <div class="sidebar-brand">
-        <div class="brand-icon"><i class="bi bi-car-front-fill"></i></div>
-        <div>
+        <div class="brand-icon" aria-hidden="true"><i class="bi bi-car-front-fill"></i></div>
+        <div class="brand-text">
             <div class="brand-name">Rental<span>Mobil</span></div>
-            <div class="brand-sub">Sistem Informasi</div>
+            <div class="brand-sub">Operasional Armada</div>
         </div>
     </div>
 
     <nav class="sidebar-nav">
         <div class="nav-label">Menu Utama</div>
-        <a th:href="@{/}" class="nav-item" th:classappend="${active == 'dashboard'} ? 'active'">
-            <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
+        <a th:href="@{/}" class="nav-item" title="Dashboard" aria-label="Dashboard"
+           th:classappend="${active == 'dashboard'} ? 'active'"
+           th:attr="aria-current=${active == 'dashboard'} ? 'page' : null">
+            <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Dashboard</span>
         </a>
 
         <div class="nav-label">Master Data</div>
-        <a th:href="@{/mobil}" class="nav-item" th:classappend="${active == 'mobil'} ? 'active'">
-            <i class="bi bi-car-front"></i><span>Data Mobil</span>
+        <a th:href="@{/mobil}" class="nav-item" title="Data Mobil" aria-label="Data Mobil"
+           th:classappend="${active == 'mobil'} ? 'active'"
+           th:attr="aria-current=${active == 'mobil'} ? 'page' : null">
+            <i class="bi bi-car-front" aria-hidden="true"></i><span>Data Mobil</span>
         </a>
-        <a th:href="@{/pelanggan}" class="nav-item" th:classappend="${active == 'pelanggan'} ? 'active'">
-            <i class="bi bi-people-fill"></i><span>Data Pelanggan</span>
+        <a th:href="@{/pelanggan}" class="nav-item" title="Data Pelanggan" aria-label="Data Pelanggan"
+           th:classappend="${active == 'pelanggan'} ? 'active'"
+           th:attr="aria-current=${active == 'pelanggan'} ? 'page' : null">
+            <i class="bi bi-people" aria-hidden="true"></i><span>Data Pelanggan</span>
         </a>
-        <a th:href="@{/karyawan}" class="nav-item" th:classappend="${active == 'karyawan'} ? 'active'">
-            <i class="bi bi-person-badge-fill"></i><span>Data Karyawan</span>
+        <a th:href="@{/karyawan}" class="nav-item" title="Data Karyawan" aria-label="Data Karyawan"
+           th:classappend="${active == 'karyawan'} ? 'active'"
+           th:attr="aria-current=${active == 'karyawan'} ? 'page' : null">
+            <i class="bi bi-person-badge" aria-hidden="true"></i><span>Data Karyawan</span>
         </a>
 
         <div class="nav-label">Transaksi</div>
-        <a th:href="@{/penyewaan}" class="nav-item" th:classappend="${active == 'penyewaan'} ? 'active'">
-            <i class="bi bi-file-earmark-text-fill"></i><span>Data Penyewaan</span>
+        <a th:href="@{/penyewaan}" class="nav-item" title="Data Penyewaan" aria-label="Data Penyewaan"
+           th:classappend="${active == 'penyewaan'} ? 'active'"
+           th:attr="aria-current=${active == 'penyewaan'} ? 'page' : null">
+            <i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>Data Penyewaan</span>
         </a>
-        <a th:href="@{/pengembalian}" class="nav-item" th:classappend="${active == 'pengembalian'} ? 'active'">
-            <i class="bi bi-arrow-return-left"></i><span>Data Pengembalian</span>
+        <a th:href="@{/pengembalian}" class="nav-item" title="Data Pengembalian" aria-label="Data Pengembalian"
+           th:classappend="${active == 'pengembalian'} ? 'active'"
+           th:attr="aria-current=${active == 'pengembalian'} ? 'page' : null">
+            <i class="bi bi-arrow-return-left" aria-hidden="true"></i><span>Data Pengembalian</span>
         </a>
     </nav>
 
     <div class="sidebar-footer">
-        <div class="footer-box">
-            <i class="bi bi-mortarboard-fill"></i>
-            <div>
-                <strong>UAS Pemrograman Java Web</strong>
-                Spring Boot &middot; Thymeleaf &middot; RestTemplate
-            </div>
-        </div>
+        <strong>UAS Pemrograman Java Web</strong>
+        Spring Boot &middot; Thymeleaf &middot; RestTemplate
     </div>
 </aside>
 
-<!-- ==================================================================
-     TOPBAR
-     ================================================================== -->
 <header th:fragment="topbar(title, subtitle)" class="topbar">
-    <button class="btn btn-light d-lg-none me-3" id="sidebarToggle" type="button" aria-label="Buka menu">
-        <i class="bi bi-list fs-5"></i>
+    <button class="btn btn-light btn-icon d-lg-none" id="sidebarToggle" type="button"
+            aria-label="Buka menu navigasi" aria-controls="sidebar" aria-expanded="false">
+        <i class="bi bi-list fs-5" aria-hidden="true"></i>
+    </button>
+    <button class="btn btn-light btn-icon d-none d-lg-inline-grid" id="sidebarCollapse" type="button"
+            aria-label="Ciutkan sidebar" aria-controls="sidebar" aria-expanded="true" title="Ciutkan sidebar">
+        <i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i>
     </button>
     <div>
         <h1 class="topbar-title" th:text="${title}">Judul Halaman</h1>
         <p class="topbar-subtitle" th:text="${subtitle}">Deskripsi halaman</p>
     </div>
-    <div class="ms-auto d-none d-md-flex align-items-center gap-2 text-muted small">
-        <i class="bi bi-person-circle fs-5"></i>
+    <div class="topbar-user d-none d-md-flex">
+        <i class="bi bi-person-circle fs-5" aria-hidden="true"></i>
         <span>Administrator</span>
     </div>
 </header>
 
-<!-- ==================================================================
-     NOTIFIKASI (flash attribute: success / error)
-     ================================================================== -->
 <div th:fragment="alerts">
-    <div th:if="${success}" class="alert alert-success alert-dismissible fade show shadow-sm alert-auto-dismiss" role="alert">
-        <i class="bi bi-check-circle-fill me-2"></i><span th:text="${success}">Berhasil</span>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show alert-auto-dismiss" role="alert">
+        <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i><span th:text="${success}">Berhasil</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup notifikasi"></button>
     </div>
-    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
-        <i class="bi bi-exclamation-triangle-fill me-2"></i><span th:text="${error}">Terjadi kesalahan</span>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i><span th:text="${error}">Terjadi kesalahan</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup notifikasi"></button>
     </div>
 </div>
 
-<!-- ==================================================================
-     MODAL KONFIRMASI HAPUS
-     action form diisi otomatis oleh static/js/app.js berdasarkan
-     atribut data-delete-url pada tombol hapus yang diklik.
-     ================================================================== -->
+<!-- Action form diisi oleh static/js/app.js dari atribut data-delete-url pada tombol pemicu -->
 <div th:fragment="deleteModal" class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header border-0 pb-0">
                 <h5 class="modal-title fw-bold" id="deleteModalLabel">
-                    <i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Konfirmasi Hapus Data
+                    <i class="bi bi-exclamation-triangle-fill text-danger me-2" aria-hidden="true"></i>Konfirmasi Hapus Data
                 </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup dialog"></button>
             </div>
             <div class="modal-body">
                 <p class="mb-1">Apakah Anda yakin ingin menghapus <strong id="deleteItemName">data ini</strong>?</p>
@@ -114,7 +111,7 @@
                 <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
                 <form id="deleteForm" method="post" th:action="@{/}">
                     <button type="submit" class="btn btn-danger">
-                        <i class="bi bi-trash3 me-1"></i>Ya, Hapus
+                        <i class="bi bi-trash3 me-1" aria-hidden="true"></i>Ya, Hapus
                     </button>
                 </form>
             </div>
@@ -122,9 +119,6 @@
     </div>
 </div>
 
-<!-- ==================================================================
-     SCRIPT
-     ================================================================== -->
 <div th:fragment="scripts">
     <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
     <script th:src="@{/js/app.js}"></script>

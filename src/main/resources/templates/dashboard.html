@@ -11,97 +11,89 @@
     <main class="content">
         <div th:replace="~{layout/base :: alerts}"></div>
 
-        <!-- Ringkasan status mobil -->
-        <div class="row g-3 mb-3">
-            <div class="col-6 col-xl-3">
-                <div class="stat-card">
-                    <div class="stat-icon bg-soft-blue"><i class="bi bi-car-front-fill"></i></div>
-                    <div>
-                        <div class="stat-value" th:text="${summary.totalMobil}">0</div>
-                        <div class="stat-label">Total Mobil</div>
-                    </div>
+        <section class="overview-grid" aria-label="Ringkasan operasional">
+            <div class="overview-card overview-card--highlight">
+                <div>
+                    <div class="overview-kicker">Total Pendapatan</div>
+                    <div class="overview-figure num"
+                         th:text="|Rp ${#numbers.formatDecimal(summary.totalPendapatan, 1, 'POINT', 0, 'COMMA')}|">Rp 0</div>
+                </div>
+                <div class="overview-meta">
+                    <span><strong class="num" th:text="${summary.totalPenyewaan}">0</strong> penyewaan</span>
+                    <span><strong class="num" th:text="${summary.totalPengembalian}">0</strong> pengembalian</span>
                 </div>
             </div>
-            <div class="col-6 col-xl-3">
-                <div class="stat-card">
-                    <div class="stat-icon bg-soft-green"><i class="bi bi-check-circle-fill"></i></div>
-                    <div>
-                        <div class="stat-value" th:text="${summary.mobilTersedia}">0</div>
-                        <div class="stat-label">Mobil Tersedia</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-6 col-xl-3">
-                <div class="stat-card">
-                    <div class="stat-icon bg-soft-indigo"><i class="bi bi-clock-history"></i></div>
-                    <div>
-                        <div class="stat-value" th:text="${summary.mobilDisewa}">0</div>
-                        <div class="stat-label">Mobil Disewa</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-6 col-xl-3">
-                <div class="stat-card">
-                    <div class="stat-icon bg-soft-amber"><i class="bi bi-tools"></i></div>
-                    <div>
-                        <div class="stat-value" th:text="${summary.mobilPerawatan}">0</div>
-                        <div class="stat-label">Mobil Perawatan</div>
-                    </div>
-                </div>
-            </div>
-        </div>
 
-        <!-- Ringkasan data & transaksi -->
-        <div class="row g-3 mb-4">
-            <div class="col-6 col-xl-3">
-                <div class="stat-card">
-                    <div class="stat-icon bg-soft-purple"><i class="bi bi-people-fill"></i></div>
+            <div class="overview-card">
+                <div class="fleet-header">
                     <div>
-                        <div class="stat-value" th:text="${summary.totalPelanggan}">0</div>
-                        <div class="stat-label">Total Pelanggan</div>
+                        <div class="overview-kicker">Status Armada</div>
+                        <div class="fleet-total num">
+                            <span th:text="${summary.totalMobil}">0</span>
+                            <span class="fs-6 fw-normal text-muted">unit</span>
+                        </div>
                     </div>
+                    <a th:href="@{/mobil}" class="btn btn-light btn-sm">Kelola Mobil</a>
                 </div>
-            </div>
-            <div class="col-6 col-xl-3">
-                <div class="stat-card">
-                    <div class="stat-icon bg-soft-cyan"><i class="bi bi-file-earmark-text-fill"></i></div>
-                    <div>
-                        <div class="stat-value" th:text="${summary.totalPenyewaan}">0</div>
-                        <div class="stat-label">Total Penyewaan</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-6 col-xl-3">
-                <div class="stat-card">
-                    <div class="stat-icon bg-soft-teal"><i class="bi bi-arrow-return-left"></i></div>
-                    <div>
-                        <div class="stat-value" th:text="${summary.totalPengembalian}">0</div>
-                        <div class="stat-label">Total Pengembalian</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-6 col-xl-3">
-                <div class="stat-card">
-                    <div class="stat-icon bg-soft-rose"><i class="bi bi-cash-coin"></i></div>
-                    <div>
-                        <div class="stat-value" style="font-size: 1.15rem;"
-                             th:text="|Rp ${#numbers.formatDecimal(summary.totalPendapatan, 1, 'POINT', 0, 'COMMA')}|">Rp 0</div>
-                        <div class="stat-label">Total Pendapatan</div>
-                    </div>
-                </div>
-            </div>
-        </div>
 
-        <!-- Tabel penyewaan terbaru -->
-        <div class="panel">
+                <div class="fleet-bar" role="img"
+                     th:attr="aria-label=|Armada: ${summary.mobilTersedia} tersedia, ${summary.mobilDisewa} disewa, ${summary.mobilPerawatan} perawatan|">
+                    <div class="fleet-seg fleet-seg--tersedia"
+                         th:style="|flex-grow: ${summary.mobilTersedia};|"></div>
+                    <div class="fleet-seg fleet-seg--disewa"
+                         th:style="|flex-grow: ${summary.mobilDisewa};|"></div>
+                    <div class="fleet-seg fleet-seg--perawatan"
+                         th:style="|flex-grow: ${summary.mobilPerawatan};|"></div>
+                </div>
+
+                <div class="fleet-legend">
+                    <div class="fleet-item">
+                        <span class="fleet-item-label">
+                            <span class="fleet-dot fleet-seg--tersedia" aria-hidden="true"></span>Tersedia
+                        </span>
+                        <span class="fleet-item-value num" th:text="${summary.mobilTersedia}">0</span>
+                    </div>
+                    <div class="fleet-item">
+                        <span class="fleet-item-label">
+                            <span class="fleet-dot fleet-seg--disewa" aria-hidden="true"></span>Disewa
+                        </span>
+                        <span class="fleet-item-value num" th:text="${summary.mobilDisewa}">0</span>
+                    </div>
+                    <div class="fleet-item">
+                        <span class="fleet-item-label">
+                            <span class="fleet-dot fleet-seg--perawatan" aria-hidden="true"></span>Perawatan
+                        </span>
+                        <span class="fleet-item-value num" th:text="${summary.mobilPerawatan}">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overview-card overview-card--actions">
+                <div>
+                    <div class="overview-kicker">Pelanggan Terdaftar</div>
+                    <div class="fleet-total num mt-1">
+                        <span th:text="${summary.totalPelanggan}">0</span>
+                        <span class="fs-6 fw-normal text-muted">orang</span>
+                    </div>
+                </div>
+                <div class="quick-actions">
+                    <a th:href="@{/penyewaan/tambah}" class="btn btn-primary">
+                        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Catat Penyewaan
+                    </a>
+                    <a th:href="@{/pengembalian/tambah}" class="btn btn-light">
+                        <i class="bi bi-arrow-return-left me-1" aria-hidden="true"></i>Proses Pengembalian
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" aria-labelledby="penyewaan-terbaru-title">
             <div class="panel-header">
                 <div>
-                    <h2 class="panel-title"><i class="bi bi-clock-history text-primary me-2"></i>Penyewaan Terbaru</h2>
+                    <h2 class="panel-title" id="penyewaan-terbaru-title">Penyewaan Terbaru</h2>
                     <div class="panel-subtitle">5 transaksi penyewaan terakhir</div>
                 </div>
-                <a th:href="@{/penyewaan}" class="btn btn-light btn-sm">
-                    Lihat Semua <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+                <a th:href="@{/penyewaan}" class="btn btn-light btn-sm">Lihat Semua</a>
             </div>
             <div class="table-wrap">
                 <table class="table-app">
@@ -118,34 +110,36 @@
                     </thead>
                     <tbody>
                     <tr th:each="p : ${penyewaanTerbaru}">
-                        <td class="fw-semibold" th:text="${p.nomorPenyewaan}">SVY-20261217-0001</td>
+                        <td class="fw-semibold num" th:text="${p.nomorPenyewaan}">SVY-20261217-0001</td>
                         <td>
-                            <div th:text="${p.namaMobil}">Toyota Avanza</div>
-                            <span class="plate" th:text="${p.nomorPolisi}">B 1234 XYZ</span>
+                            <div class="fw-semibold" th:text="${p.namaMobil}">Toyota Avanza</div>
+                            <span class="plate mt-1" th:text="${p.nomorPolisi}">B 1234 XYZ</span>
                         </td>
                         <td th:text="${p.namaPelanggan}">Budi Santoso</td>
-                        <td th:text="${#temporals.format(p.tanggalSewa, 'dd-MM-yyyy')}">17-12-2026</td>
-                        <td th:text="${#temporals.format(p.tanggalRencanaKembali, 'dd-MM-yyyy')}">20-12-2026</td>
-                        <td class="text-end fw-semibold"
+                        <td class="num" th:text="${#temporals.format(p.tanggalSewa, 'dd-MM-yyyy')}">17-12-2026</td>
+                        <td class="num" th:text="${#temporals.format(p.tanggalRencanaKembali, 'dd-MM-yyyy')}">20-12-2026</td>
+                        <td class="text-end fw-semibold num"
                             th:text="|Rp ${#numbers.formatDecimal(p.totalHarga, 1, 'POINT', 0, 'COMMA')}|">Rp 1.050.000</td>
                         <td class="text-center">
                             <span th:if="${p.sudahDikembalikan}" class="badge-soft badge-selesai">
-                                <i class="bi bi-check2-circle"></i>Dikembalikan
+                                <i class="bi bi-check2-circle" aria-hidden="true"></i>Dikembalikan
                             </span>
                             <span th:unless="${p.sudahDikembalikan}" class="badge-soft badge-aktif">
-                                <i class="bi bi-hourglass-split"></i>Aktif
+                                <i class="bi bi-hourglass-split" aria-hidden="true"></i>Aktif
                             </span>
                         </td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(penyewaanTerbaru)}">
                         <td colspan="7" class="empty-state">
-                            <i class="bi bi-inbox fs-2 d-block mb-2"></i>Belum ada transaksi penyewaan.
+                            <div class="empty-state-title">Belum ada transaksi penyewaan</div>
+                            <div class="empty-state-desc">Mulai dengan mencatat penyewaan pertama agar status armada dan pendapatan terpantau.</div>
+                            <a th:href="@{/penyewaan/tambah}" class="btn btn-primary btn-sm">Catat Penyewaan Pertama</a>
                         </td>
                     </tr>
                     </tbody>
                 </table>
             </div>
-        </div>
+        </section>
     </main>
 </div>
 
